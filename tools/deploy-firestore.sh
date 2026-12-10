@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 # Safe Firestore deployment script with explicit project targeting
 # Prevents accidental deployment to the wrong Firebase project
+#
+# Expected CLI output formats (for reference):
+# - firebase login:list (text):  "Logged in as user@example.com"
+# - firebase login:list --json:  [{"user":{"email":"user@example.com"}}]
+# - firebase projects:list (text): Box table with │ separators
+# - firebase projects:list --json: {"status":"success","result":[{"projectId":"...","displayName":"...","projectNumber":"..."}]}
+# - firebase deploy dry-run/real: "=== Deploying to 'rubber-keys'..."
 set -euo pipefail
 
 EXPECTED_PROJECT="rubber-keys"
@@ -148,24 +155,61 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 echo ""
 
 # Get logged-in account
+# Example output: "Logged in as user@example.com"
+# JSON output: [{"user":{"email":"user@example.com"}}, ...]
 echo "👤 Logged-in Firebase account:"
-LOGIN_ACCOUNTS=$($FIREBASE_CMD login:list 2>/dev/null | grep -E '^\s*\w+@' || true)
-if [[ -z "$LOGIN_ACCOUNTS" ]]; then
+LOGIN_EMAIL=""
+# Try JSON output first (newer firebase-tools versions)
+LOGIN_JSON=$($FIREBASE_CMD login:list --json 2>/dev/null || echo "")
+if [[ -n "$LOGIN_JSON" ]] && [[ "$LOGIN_JSON" != "null" ]]; then
+  LOGIN_EMAIL=$(echo "$LOGIN_JSON" | node -e "
+    const data = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+    if (Array.isArray(data) && data.length > 0 && data[0].user && data[0].user.email) {
+      console.log(data[0].user.email);
+    }
+  " 2>/dev/null || echo "")
+fi
+# Fall back to plain text parsing
+if [[ -z "$LOGIN_EMAIL" ]]; then
+  LOGIN_EMAIL=$($FIREBASE_CMD login:list 2>/dev/null | grep -o 'Logged in as [^ ]*' | sed 's/Logged in as //' || echo "")
+fi
+if [[ -z "$LOGIN_EMAIL" ]]; then
   echo "" >&2
   echo "❌ Error: No logged-in Firebase account found" >&2
   echo "   Run 'firebase login' first" >&2
   exit 1
 fi
-echo "$LOGIN_ACCOUNTS"
+echo "  $LOGIN_EMAIL"
 echo ""
 
 # Get project info from firebase projects:list
+# Example JSON: {"status":"success","result":[{"projectId":"rubber-keys","displayName":"Rubber Keys","projectNumber":"342137805920", ...}]}
 echo "🔍 Target Firebase project:"
 echo "  Project ID: $PROJECT"
 
-# Get all projects and match the exact project ID
-PROJECT_INFO=$($FIREBASE_CMD projects:list 2>/dev/null | awk -v proj="$PROJECT" '$1 == proj {print; found=1} END {exit !found}' || echo "")
-if [[ -z "$PROJECT_INFO" ]]; then
+# Use JSON output for reliable parsing
+PROJECTS_JSON=$($FIREBASE_CMD projects:list --json 2>/dev/null || echo "")
+if [[ -z "$PROJECTS_JSON" ]]; then
+  echo "" >&2
+  echo "❌ Error: Failed to retrieve projects list" >&2
+  echo "   Run 'firebase projects:list' manually to debug" >&2
+  exit 1
+fi
+
+# Parse JSON to find exact project match
+PROJECT_INFO=$(echo "$PROJECTS_JSON" | node -e "
+  const data = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+  const projects = data.result || [];
+  const project = projects.find(p => p.projectId === '$PROJECT');
+  if (project) {
+    console.log(JSON.stringify({
+      displayName: project.displayName,
+      projectNumber: project.projectNumber
+    }));
+  }
+" 2>/dev/null || echo "")
+
+if [[ -z "$PROJECT_INFO" ]] || [[ "$PROJECT_INFO" == "null" ]]; then
   echo "" >&2
   echo "❌ Error: Project '$PROJECT' not found in 'firebase projects:list'" >&2
   echo "   Possible reasons:" >&2
@@ -176,8 +220,12 @@ if [[ -z "$PROJECT_INFO" ]]; then
   echo "   Run 'firebase projects:list' to see available projects" >&2
   exit 1
 fi
-# Extract display name and project number if available
-echo "  Details: $PROJECT_INFO"
+
+# Extract and display project details
+DISPLAY_NAME=$(echo "$PROJECT_INFO" | node -e "const d = JSON.parse(require('fs').readFileSync(0, 'utf8')); console.log(d.displayName || 'N/A');" 2>/dev/null)
+PROJECT_NUMBER=$(echo "$PROJECT_INFO" | node -e "const d = JSON.parse(require('fs').readFileSync(0, 'utf8')); console.log(d.projectNumber || 'N/A');" 2>/dev/null)
+echo "  Display Name: $DISPLAY_NAME"
+echo "  Project Number: $PROJECT_NUMBER"
 echo ""
 
 # Show what will be deployed
@@ -209,6 +257,7 @@ fi
 echo ""
 
 # Run dry-run
+# Expected output includes: "=== Deploying to 'rubber-keys'..."
 echo "🧪 Running dry-run..."
 DRY_RUN_OUTPUT=$(mktemp)
 trap 'rm -f "$DRY_RUN_OUTPUT"' EXIT
@@ -220,9 +269,10 @@ if ! $FIREBASE_CMD deploy --only "$DEPLOY_TARGET" --project "$PROJECT" --dry-run
 fi
 
 # Verify dry-run output mentions the target project
-if ! grep -q "Deploying to '$PROJECT'" "$DRY_RUN_OUTPUT" && ! grep -q "project '$PROJECT'" "$DRY_RUN_OUTPUT"; then
+# firebase-tools prints: "=== Deploying to 'rubber-keys'..."
+if ! grep -qF "Deploying to '$PROJECT'" "$DRY_RUN_OUTPUT"; then
   echo "" >&2
-  echo "❌ Error: Dry-run output does not mention project '$PROJECT'" >&2
+  echo "❌ Error: Dry-run output does not mention \"Deploying to '$PROJECT'\"" >&2
   echo "   This suggests the deployment may target a different project." >&2
   echo "   Review the dry-run output above carefully." >&2
   echo "   Aborting deployment." >&2
@@ -268,9 +318,10 @@ if ! $FIREBASE_CMD deploy --only "$DEPLOY_TARGET" --project "$PROJECT" --non-int
 fi
 
 # Verify the output mentions the target project
-if ! grep -q "project '$PROJECT'" "$DEPLOY_OUTPUT" && ! grep -q "Deploying to '$PROJECT'" "$DEPLOY_OUTPUT"; then
+# firebase-tools prints: "=== Deploying to 'rubber-keys'..."
+if ! grep -qF "Deploying to '$PROJECT'" "$DEPLOY_OUTPUT"; then
   echo "" >&2
-  echo "❌ ERROR: Deployment output does not mention project '$PROJECT'" >&2
+  echo "❌ ERROR: Deployment output does not mention \"Deploying to '$PROJECT'\"" >&2
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" >&2
   echo "   The deployment has completed, but the output does not contain the expected" >&2
   echo "   project identifier. This may indicate the deployment went to the wrong project." >&2
