@@ -47,7 +47,7 @@
             <p>&copy; {{ 'now' | date: "%Y" }} Rubber Keys. Content sources credited per article. <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
         </div>
     </footer>
-    {% if site.goatcounter %}
+    {% if site.goatcounter and site.goatcounter != "" %}
     <script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>
     {% endif %}
 </body>

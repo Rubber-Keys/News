@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" fill="none" aria-hidden="true" shape-rendering="crispEdges">
+<rect x="0" y="24" width="50" height="24" fill="#FF0000"/>
+<rect x="50" y="24" width="50" height="24" fill="#FF00FF"/>
+<rect x="100" y="24" width="50" height="24" fill="#0000FF"/>
+<rect x="150" y="24" width="50" height="24" fill="#00FFFF"/>
+<rect x="200" y="24" width="50" height="24" fill="#00FF00"/>
+<rect x="250" y="24" width="50" height="24" fill="#FFFF00"/>
+</svg>
