@@ -3,7 +3,7 @@ title: "Rubber Keys — ZX Spectrum News"
 description: "Community news and updates from the ZX Spectrum world"
 url: "https://rubber-keys.github.io"
 baseurl: "/News"
-goatcounter: ""
+goatcounter: "https://rubber-keys.goatcounter.com/count"
 
 # Comments (Firebase). Set false to leave the comment UI out of the build.
 # Enforce App Check on Firestore before setting siteConfig/comments.enabled to
