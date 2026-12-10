@@ -28,6 +28,16 @@ layout: default
         {%- if page.updated and page.update_note %}
         <p class="post-update-note">Update ({{ page.updated | date: "%-d %b %Y" }}): {{ page.update_note | escape }}</p>
         {%- endif %}
+        
+        {% if page.image %}
+        <figure class="post-image">
+            <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="lazy">
+            {% if page.image_credit %}
+            <figcaption>{{ page.image_credit }}</figcaption>
+            {% endif %}
+        </figure>
+        {% endif %}
+        
         {{ content }}
     </div>
     

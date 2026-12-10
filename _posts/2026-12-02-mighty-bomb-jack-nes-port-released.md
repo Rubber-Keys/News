@@ -6,6 +6,9 @@ summary: "Unofficial conversion brings Tecmo's 1986 pyramid adventure with 255 r
 tags: [games]
 source_url: "https://www.indieretronews.com/2026/12/mighty-bomb-jack-tecmos-nes-platformer.html"
 source_name: "Indie Retro News"
+image: "/assets/images/posts/mighty-bomb-jack.png"
+image_alt: "Mighty Bomb Jack ZX Spectrum screenshot showing Jack in a pyramid room with bombs and treasure chests"
+image_credit: "Image: kirby2000 (via itch.io)"
 ---
 
 Developer kirby2000 has brought Tecmo's classic NES platformer *Mighty Bomb Jack* to the ZX Spectrum 128K in an unofficial, non-commercial conversion created with AI assistance.

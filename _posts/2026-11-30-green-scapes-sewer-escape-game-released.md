@@ -6,6 +6,9 @@ summary: "YRISOFT's charming underground adventure gives players nine lives to g
 tags: [games]
 source_url: "https://www.indieretronews.com/2026/11/green-scapes-charming-speccy-48k-game.html"
 source_name: "Indie Retro News"
+image: "/assets/images/posts/green-scapes.png"
+image_alt: "Green Scapes gameplay showing the green slimy creature navigating through sewer platforms"
+image_credit: "Image: YRISOFT (via itch.io)"
 ---
 
 Developer YRISOFT has released *Green Scapes*, a 48K game that drops players into the murky depths of a sewer system controlling a nameless, slimy creature with one goal: escape to the surface.

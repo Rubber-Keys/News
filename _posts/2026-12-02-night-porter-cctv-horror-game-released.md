@@ -6,6 +6,9 @@ summary: "Five-night security job at historic Garron Tower challenges players to
 tags: [games]
 source_url: "https://www.indieretronews.com/2026/12/night-porter-cctv-horror-released-for.html"
 source_name: "Indie Retro News"
+image: "/assets/images/posts/night-porter.png"
+image_alt: "Night Porter CCTV monitor display showing multiple camera views of Garron Tower interior"
+image_credit: "Image: alvynmcq (via itch.io)"
 ---
 
 Developer alvynmcg has released *Night Porter*, a CCTV anomaly horror game for the ZX Spectrum set in County Antrim's historic Garron Tower.

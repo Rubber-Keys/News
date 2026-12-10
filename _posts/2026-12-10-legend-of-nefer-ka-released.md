@@ -6,6 +6,9 @@ summary: "Free Egyptian pyramid adventure game features nine interconnected room
 tags: [games, software]
 source_url: "https://rebelwade77.itch.io/la-leyenda-de-nefer-ka/devlog/1845343/la-leyenda-de-nefer-ka-lanzamiento-oficial-official-release"
 source_name: "itch.io"
+image: "/assets/images/posts/legend-of-nefer-ka.jpg"
+image_alt: "The Legend of Nefer-Ka game screenshot showing the pyramid interior with the player character and enemies"
+image_credit: "Image: Rebelwade77Games (via itch.io)"
 ---
 
 Developer Rebelwade77Games has released *The Legend of Nefer-Ka*, a free adventure game for the ZX Spectrum 128K that takes players into an ancient Egyptian pyramid.
