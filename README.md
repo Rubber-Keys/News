@@ -80,6 +80,8 @@ The comment system uses Firebase Authentication and Firestore. The Firebase proj
 
 The repository includes `firestore.rules` and `firestore.indexes.json` files for the comment system.
 
+**⚠️ IMPORTANT: Always use the safe deployment script with explicit --project flag:**
+
 ```bash
 # Install Firebase CLI globally
 npm install -g firebase-tools
@@ -87,10 +89,20 @@ npm install -g firebase-tools
 # Login to Firebase
 firebase login
 
-# The project is already configured in .firebaserc
-# Deploy rules and indexes
-firebase deploy --only firestore
+# Deploy using the safe script (ALWAYS pass --project explicitly)
+tools/deploy-firestore.sh --project rubber-keys
+
+# Or deploy only rules or indexes
+tools/deploy-firestore.sh --project rubber-keys --only rules
+tools/deploy-firestore.sh --project rubber-keys --only indexes
 ```
+
+**Never use `firebase deploy --only firestore` without explicit `--project` flag.** The safe script prevents accidental deployment to the wrong project by:
+- Requiring explicit `--project` argument (never uses `firebase use` or `.firebaserc`)
+- Verifying the target project before deploying
+- Running a dry-run first
+- Requiring confirmation (type the project ID exactly)
+- Validating the deployment output
 
 **OR** manually copy the rules:
 

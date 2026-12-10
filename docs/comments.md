@@ -53,11 +53,29 @@ The `firestore.rules` file enforces:
 - **Status workflow**: pending → approved/rejected/held
 - **Soft deletion**: Removed comments keep placeholder, text is cleared
 
-Deploy rules with:
+### Deploying Firestore Rules
+
+**⚠️ IMPORTANT: Always use the safe deployment script with explicit --project:**
 
 ```bash
-firebase deploy --only firestore:rules
+# Deploy rules and indexes
+tools/deploy-firestore.sh --project rubber-keys
+
+# Deploy only rules
+tools/deploy-firestore.sh --project rubber-keys --only rules
+
+# Deploy only indexes
+tools/deploy-firestore.sh --project rubber-keys --only indexes
+
+# Skip confirmation prompt (use with caution)
+tools/deploy-firestore.sh --project rubber-keys --yes
 ```
+
+**Never use `firebase deploy` without explicit `--project` flag.** The safe deployment script (`tools/deploy-firestore.sh`) prevents accidental deployment to the wrong Firebase project. It requires:
+- Explicit `--project` argument (never reads from `firebase use`, `.firebaserc`, or saved settings)
+- Confirmation by typing the project ID exactly
+- Dry-run validation before actual deployment
+- Verification of deployment output
 
 ## Disabling Comments
 
