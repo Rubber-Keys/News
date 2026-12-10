@@ -26,8 +26,7 @@ body_class: home
                     </a>
                 </div>
                 {% endif %}
-                <div class="news-item-text">
-                    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+                <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
                     <div class="post-meta">
                         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
                         {% include updated-badge.html date=post.updated %}
@@ -39,12 +38,11 @@ body_class: home
                         </span>
                         {% endif %}
                     </div>
-                    {% if post.summary %}
-                    <p class="summary">{{ post.summary }}</p>
-                    {% else %}
-                    <p class="summary">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
-                    {% endif %}
-                </div>
+                {% if post.summary %}
+                <p class="summary">{{ post.summary }}</p>
+                {% else %}
+                <p class="summary">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
+                {% endif %}
                 {% assign icon = nil %}
                 {% for tag in post.tags %}
                     {% if site.data.tag_icons.areas[tag] %}{% assign icon = site.data.tag_icons.areas[tag] %}{% break %}{% endif %}
@@ -59,7 +57,6 @@ body_class: home
                     {% if icon %}
                     <svg class="tag-icon" aria-hidden="true" focusable="false"><use href="#tag-icon-{{ icon }}"></use></svg>
                     {% endif %}
-                </div>
                 </div>
             </div>
         </article>

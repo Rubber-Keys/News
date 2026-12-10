@@ -180,29 +180,31 @@ main.container {
     padding: 1.5rem;
     flex: 1;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
 }
 
 .news-item-thumbnail {
-    flex-shrink: 0;
-    width: 200px;
+    width: 100%;
+    max-height: 200px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 2px solid var(--border);
+    box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.news-item-thumbnail a {
+    display: block;
+    line-height: 0;
 }
 
 .news-item-thumbnail img {
     width: 100%;
-    height: auto;
-    border: 2px solid var(--border);
-    box-shadow: 2px 2px 0 var(--shadow);
+    height: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    image-rendering: pixelated;
     display: block;
-}
-
-.news-item-text {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
 }
 
 .news-item h2 {
