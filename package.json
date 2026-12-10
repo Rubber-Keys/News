@@ -4,10 +4,9 @@
   "description": "Dev tooling for Firestore rules tests and comment moderation",
   "scripts": {
     "firebase:login": "firebase login",
-    "firebase:use": "firebase use",
-    "deploy:firestore": "firebase deploy --only firestore",
-    "deploy:firestore:rules": "firebase deploy --only firestore:rules",
-    "deploy:firestore:indexes": "firebase deploy --only firestore:indexes",
+    "deploy:firestore": "tools/deploy-firestore.sh --project rubber-keys",
+    "deploy:firestore:rules": "tools/deploy-firestore.sh --project rubber-keys --only rules",
+    "deploy:firestore:indexes": "tools/deploy-firestore.sh --project rubber-keys --only indexes",
     "emulators": "firebase emulators:start --only firestore,auth",
     "test:rules": "firebase emulators:exec --only firestore,auth \"node --test tools/firestore-rules-tests/comments.rules.test.js\"",
     "moderate:list": "node tools/moderate-comments/moderate.js list",
