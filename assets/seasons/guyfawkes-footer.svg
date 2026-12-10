@@ -3,16 +3,16 @@
 <rect x="15" y="32" width="4" height="24" fill="#FF0000"/>
 <rect x="11" y="28" width="4" height="4" fill="#FFFF00"/>
 <rect x="19" y="24" width="4" height="4" fill="#FFFF00"/>
-<rect x="45" y="32" width="4" height="24" fill="#FF00FF"/>
+<rect x="45" y="32" width="4" height="24" fill="#FFFF00"/>
 <rect x="41" y="28" width="4" height="4" fill="#FFFF00"/>
 <rect x="49" y="24" width="4" height="4" fill="#FFFF00"/>
-<rect x="75" y="32" width="4" height="24" fill="#0000FF"/>
+<rect x="75" y="32" width="4" height="24" fill="#00FF00"/>
 <rect x="71" y="28" width="4" height="4" fill="#FFFF00"/>
 <rect x="79" y="24" width="4" height="4" fill="#FFFF00"/>
 <rect x="105" y="32" width="4" height="24" fill="#00FFFF"/>
 <rect x="101" y="28" width="4" height="4" fill="#FFFF00"/>
 <rect x="109" y="24" width="4" height="4" fill="#FFFF00"/>
-<rect x="135" y="32" width="4" height="24" fill="#00FF00"/>
+<rect x="135" y="32" width="4" height="24" fill="#FF0000"/>
 <rect x="131" y="28" width="4" height="4" fill="#FFFF00"/>
 <rect x="139" y="24" width="4" height="4" fill="#FFFF00"/>
 </svg>

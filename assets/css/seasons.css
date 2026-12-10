@@ -27,7 +27,7 @@
 .season-new-year .season-decor--header,
 .season-remembrance .season-decor--header,
 .season-valentines .season-decor--header {
-    background-size: 420px 72px; /* 6-element repeating pattern */
+    background-size: 490px 72px; /* 7-element Spectrum order pattern */
 }
 
 .season-easter .season-decor--header {
@@ -46,12 +46,22 @@
     background-size: 150px 72px; /* Seamless 150px tile */
 }
 
+/* New Year uses 160px tiles for 4-color rainbow */
+.season-new-year .season-decor--news {
+    background-size: 160px 72px;
+}
+
 /* Footer decorations - tile horizontally */
 .season-decor--footer {
     background-image: var(--season-decor-image);
     background-repeat: repeat-x;
     background-position: left bottom;
     background-size: 150px 72px; /* Seamless 150px tile */
+}
+
+/* New Year uses 160px tiles for 4-color rainbow */
+.season-new-year .season-decor--footer {
+    background-size: 160px 72px;
 }
 
 /* St. days use full 300px tiles (flags need full width) */

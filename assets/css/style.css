@@ -1,12 +1,14 @@
-/* ZX Spectrum-inspired design with rainbow stripe and bright colors */
-/* Color palette:
-   - Black: #000000 (Spectrum background)
-   - White: #FFFFFF
-   - Dark grey: #2A2A2A
-   - Light grey: #D0D0D0
-   - Spectrum Cyan (bright): #00FFFF
-   - Spectrum Yellow (bright): #FFFF00
-   - Rainbow stripe: red, orange, yellow, green, cyan, blue, magenta
+/* ZX Spectrum strict palette design */
+/* Color palette - ONLY Spectrum colors:
+   - Black: #000000
+   - Blue: #0000D7 / Bright: #0000FF
+   - Red: #D70000 / Bright: #FF0000
+   - Magenta: #D700D7 / Bright: #FF00FF
+   - Green: #00D700 / Bright: #00FF00
+   - Cyan: #00D7D7 / Bright: #00FFFF
+   - Yellow: #D7D700 / Bright: #FFFF00
+   - White: #D7D7D7 / Bright: #FFFFFF
+   - Rainbow stripe: red, yellow, green, cyan (classic Spectrum order)
 */
 
 /* Reset and base styles */
@@ -20,7 +22,7 @@ body {
     font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
     color: #FFFFFF;
-    background-color: #1A1A1A;
+    background-color: #000000;
 }
 
 .container {
@@ -29,7 +31,7 @@ body {
     padding: 0 20px;
 }
 
-/* Header - ZX Spectrum rainbow stripe */
+/* Header - ZX Spectrum rainbow stripe (4-color: red, yellow, green, cyan) */
 body > header {
     background-color: #000000;
     color: #FFFFFF;
@@ -37,13 +39,10 @@ body > header {
     margin-bottom: 2rem;
     border-bottom: 8px solid transparent;
     border-image: linear-gradient(to right, 
-        #FF0000 0%, #FF0000 14.28%,
-        #FF8800 14.28%, #FF8800 28.56%,
-        #FFFF00 28.56%, #FFFF00 42.84%,
-        #00FF00 42.84%, #00FF00 57.12%,
-        #00FFFF 57.12%, #00FFFF 71.4%,
-        #0000FF 71.4%, #0000FF 85.68%,
-        #FF00FF 85.68%, #FF00FF 100%) 1;
+        #FF0000 0%, #FF0000 25%,
+        #FFFF00 25%, #FFFF00 50%,
+        #00FF00 50%, #00FF00 75%,
+        #00FFFF 75%, #00FFFF 100%) 1;
     box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
 }
 
@@ -97,7 +96,7 @@ nav a {
     color: #FFFFFF;
     text-decoration: none;
     padding: 0.6rem 1.2rem;
-    background-color: #2A2A2A;
+    background-color: #000000;
     border: 2px solid #00FFFF;
     border-radius: 4px;
     font-weight: 600;
@@ -135,7 +134,7 @@ main.container {
 
 /* News items styled as Spectrum windows */
 .news-item {
-    background-color: #2A2A2A;
+    background-color: #000000;
     border-radius: 0;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 255, 255, 0.2);
@@ -201,7 +200,7 @@ main.container {
 }
 
 .post-meta {
-    color: #D0D0D0;
+    color: #D7D7D7;
     font-size: 0.9rem;
     margin-bottom: 0.75rem;
     display: flex;
@@ -302,7 +301,7 @@ main.container {
 }
 
 .no-posts {
-    color: #D0D0D0;
+    color: #D7D7D7;
     font-style: italic;
     text-align: center;
     padding: 3rem 0;
@@ -343,13 +342,13 @@ main.container {
 .pagination-status {
     flex: 0 0 auto;
     margin: 0;
-    color: #D0D0D0;
+    color: #D7D7D7;
     font-weight: 500;
     font-size: 0.95rem;
 }
 
 .pagination-disabled {
-    color: #666666;
+    color: #D7D7D7;
     font-weight: 600;
 }
 
@@ -372,7 +371,7 @@ main.container {
 }
 
 .post-summary {
-    background-color: #2A2A2A;
+    background-color: #000000;
     padding: 1.25rem;
     border-left: 4px solid #FFFF00;
     margin-bottom: 2rem;
@@ -438,7 +437,7 @@ main.container {
 }
 
 .post-content code {
-    background-color: #2A2A2A;
+    background-color: #000000;
     padding: 0.2rem 0.4rem;
     border-radius: 0;
     font-family: "Courier New", monospace;
@@ -448,7 +447,7 @@ main.container {
 }
 
 .post-content pre {
-    background-color: #2A2A2A;
+    background-color: #000000;
     padding: 1rem;
     border-radius: 0;
     overflow-x: auto;
@@ -472,7 +471,7 @@ main.container {
     border-left: 4px solid #FFFF00;
     padding-left: 1rem;
     margin: 1rem 0;
-    color: #D0D0D0;
+    color: #D7D7D7;
     font-style: italic;
 }
 
@@ -480,7 +479,7 @@ main.container {
     margin-top: 2rem;
     padding-top: 1rem;
     border-top: 2px solid #00FFFF;
-    color: #D0D0D0;
+    color: #D7D7D7;
 }
 
 .post-footer a {
@@ -550,7 +549,7 @@ main.container {
     margin: 0 0 1rem;
 }
 
-/* Footer - Spectrum rainbow stripe */
+/* Footer - Spectrum rainbow stripe (4-color: red, yellow, green, cyan) */
 body > footer {
     background-color: #000000;
     color: #FFFFFF;
@@ -559,13 +558,10 @@ body > footer {
     font-size: 0.9rem;
     border-top: 8px solid transparent;
     border-image: linear-gradient(to right, 
-        #FF0000 0%, #FF0000 14.28%,
-        #FF8800 14.28%, #FF8800 28.56%,
-        #FFFF00 28.56%, #FFFF00 42.84%,
-        #00FF00 42.84%, #00FF00 57.12%,
-        #00FFFF 57.12%, #00FFFF 71.4%,
-        #0000FF 71.4%, #0000FF 85.68%,
-        #FF00FF 85.68%, #FF00FF 100%) 1;
+        #FF0000 0%, #FF0000 25%,
+        #FFFF00 25%, #FFFF00 50%,
+        #00FF00 50%, #00FF00 75%,
+        #00FFFF 75%, #00FFFF 100%) 1;
 }
 
 body > footer a {
@@ -581,7 +577,7 @@ body > footer a:hover {
 
 /* About page styling */
 .about-content {
-    background-color: #2A2A2A;
+    background-color: #000000;
     padding: 2rem;
     border-radius: 0;
     border: 2px solid #00FFFF;
