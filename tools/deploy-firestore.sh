@@ -149,23 +149,35 @@ echo ""
 
 # Get logged-in account
 echo "👤 Logged-in Firebase account:"
-$FIREBASE_CMD login:list 2>/dev/null | grep -E '^\s*\w+@' || echo "  (unable to retrieve - ensure you're logged in with 'firebase login')"
+LOGIN_ACCOUNTS=$($FIREBASE_CMD login:list 2>/dev/null | grep -E '^\s*\w+@' || true)
+if [[ -z "$LOGIN_ACCOUNTS" ]]; then
+  echo "" >&2
+  echo "❌ Error: No logged-in Firebase account found" >&2
+  echo "   Run 'firebase login' first" >&2
+  exit 1
+fi
+echo "$LOGIN_ACCOUNTS"
 echo ""
 
 # Get project info from firebase projects:list
 echo "🔍 Target Firebase project:"
 echo "  Project ID: $PROJECT"
 
-# Try to get project display name and number
-PROJECT_INFO=$($FIREBASE_CMD projects:list --filter "$PROJECT" 2>/dev/null | grep "$PROJECT" || echo "")
-if [[ -n "$PROJECT_INFO" ]]; then
-  # Extract display name and project number if available
-  echo "  Details: $PROJECT_INFO"
-else
-  echo "  ⚠️  Warning: Project '$PROJECT' not found in 'firebase projects:list'" >&2
-  echo "  Make sure you have access to this project and are logged in correctly." >&2
+# Get all projects and match the exact project ID
+PROJECT_INFO=$($FIREBASE_CMD projects:list 2>/dev/null | awk -v proj="$PROJECT" '$1 == proj {print; found=1} END {exit !found}' || echo "")
+if [[ -z "$PROJECT_INFO" ]]; then
+  echo "" >&2
+  echo "❌ Error: Project '$PROJECT' not found in 'firebase projects:list'" >&2
+  echo "   Possible reasons:" >&2
+  echo "   - Project does not exist" >&2
+  echo "   - You don't have access to this project" >&2
+  echo "   - You're logged in with the wrong account" >&2
+  echo "" >&2
+  echo "   Run 'firebase projects:list' to see available projects" >&2
   exit 1
 fi
+# Extract display name and project number if available
+echo "  Details: $PROJECT_INFO"
 echo ""
 
 # Show what will be deployed
@@ -198,11 +210,25 @@ echo ""
 
 # Run dry-run
 echo "🧪 Running dry-run..."
-if ! $FIREBASE_CMD deploy --only "$DEPLOY_TARGET" --project "$PROJECT" --dry-run 2>&1; then
+DRY_RUN_OUTPUT=$(mktemp)
+trap 'rm -f "$DRY_RUN_OUTPUT"' EXIT
+
+if ! $FIREBASE_CMD deploy --only "$DEPLOY_TARGET" --project "$PROJECT" --dry-run 2>&1 | tee "$DRY_RUN_OUTPUT"; then
   echo "" >&2
   echo "❌ Dry-run failed. Aborting deployment." >&2
   exit 1
 fi
+
+# Verify dry-run output mentions the target project
+if ! grep -q "Deploying to '$PROJECT'" "$DRY_RUN_OUTPUT" && ! grep -q "project '$PROJECT'" "$DRY_RUN_OUTPUT"; then
+  echo "" >&2
+  echo "❌ Error: Dry-run output does not mention project '$PROJECT'" >&2
+  echo "   This suggests the deployment may target a different project." >&2
+  echo "   Review the dry-run output above carefully." >&2
+  echo "   Aborting deployment." >&2
+  exit 1
+fi
+
 echo "✓ Dry-run passed"
 echo ""
 
@@ -233,7 +259,7 @@ echo "🚀 Deploying to Firebase project '$PROJECT'..."
 echo ""
 
 DEPLOY_OUTPUT=$(mktemp)
-trap 'rm -f "$DEPLOY_OUTPUT"' EXIT
+trap 'rm -f "$DEPLOY_OUTPUT" "$DRY_RUN_OUTPUT"' EXIT
 
 if ! $FIREBASE_CMD deploy --only "$DEPLOY_TARGET" --project "$PROJECT" --non-interactive 2>&1 | tee "$DEPLOY_OUTPUT"; then
   echo "" >&2
@@ -244,14 +270,18 @@ fi
 # Verify the output mentions the target project
 if ! grep -q "project '$PROJECT'" "$DEPLOY_OUTPUT" && ! grep -q "Deploying to '$PROJECT'" "$DEPLOY_OUTPUT"; then
   echo "" >&2
-  echo "⚠️  WARNING: Deployment output does not mention project '$PROJECT'" >&2
-  echo "   Review the output above carefully to ensure it deployed to the correct project." >&2
+  echo "❌ ERROR: Deployment output does not mention project '$PROJECT'" >&2
+  echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" >&2
+  echo "   The deployment has completed, but the output does not contain the expected" >&2
+  echo "   project identifier. This may indicate the deployment went to the wrong project." >&2
   echo "" >&2
-  read -r -p "Does the output look correct? Type 'yes' to continue: " VERIFY
-  if [[ "$VERIFY" != "yes" ]]; then
-    echo "   Flagging deployment as potentially incorrect." >&2
-    exit 1
-  fi
+  echo "   IMMEDIATE ACTION REQUIRED:" >&2
+  echo "   1. Review the deployment output above carefully" >&2
+  echo "   2. Check Firebase Console to verify which project was updated:" >&2
+  echo "      https://console.firebase.google.com/project/$PROJECT/firestore/rules" >&2
+  echo "   3. If the wrong project was updated, redeploy the correct rules immediately" >&2
+  echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" >&2
+  exit 1
 fi
 
 echo ""

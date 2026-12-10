@@ -4,7 +4,6 @@
   "description": "Dev tooling for Firestore rules tests and comment moderation",
   "scripts": {
     "firebase:login": "firebase login",
-    "firebase:use": "firebase use",
     "deploy:firestore": "tools/deploy-firestore.sh --project rubber-keys",
     "deploy:firestore:rules": "tools/deploy-firestore.sh --project rubber-keys --only rules",
     "deploy:firestore:indexes": "tools/deploy-firestore.sh --project rubber-keys --only indexes",
