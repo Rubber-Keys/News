@@ -1,0 +1,14 @@
+# Icons shown on news cards. A card uses its first tag found in `areas`;
+# if it has none, its first tag found in `fallback`. Values are symbol ids
+# in _includes/tag-icons.svg.
+areas:
+  games: games
+  emulators: emulators
+  magazines: magazines
+  development: development
+  community: community
+  events: events
+
+fallback:
+  software: software
+  hardware: hardware

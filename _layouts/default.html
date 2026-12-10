@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% include season.html %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title and page.url != '/' %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+{%- include seo.html %}
+    <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
+    <link rel="icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {% if season and season != "" %}
+    <link rel="stylesheet" href="{{ '/assets/css/seasons.css' | relative_url }}">
+    {% endif %}
+    {% feed_meta %}
+</head>
+<body class="{% if page.body_class %}{{ page.body_class }} {% endif %}{% if season and season != "" %}season-{{ season }}{% endif %}">
+    <header>
+        {% include season-decor.html placement="header" %}
+        <div class="container">
+            <div class="site-header-content">
+                <a href="{{ '/' | relative_url }}" class="logo-link">
+                    <div class="site-logo">
+                        <span class="site-title">Rubber Keys</span>
+                        <span class="site-subtitle">ZX Spectrum News</span>
+                    </div>
+                </a>
+                <nav>
+                    <a href="{{ '/' | relative_url }}">Home</a>
+                    <a href="{{ '/about' | relative_url }}">About</a>
+                    <a href="{{ '/about/#stay-updated' | relative_url }}">Subscribe</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        {{ content }}
+    </main>
+    
+    <footer>
+        {% include season-decor.html placement="footer" %}
+        <div class="container">
+            <p>&copy; {{ 'now' | date: "%Y" }} Rubber Keys. Content sources credited per article. <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></p>
+        </div>
+    </footer>
+    {% if site.goatcounter %}
+    <script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>
+    {% endif %}
+</body>
+</html>
