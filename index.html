@@ -1,0 +1,80 @@
+---
+layout: default
+title: Home
+body_class: home
+---
+
+{% include tag-icons.svg %}
+{% include season-decor.html placement="news" %}
+
+<section class="news-list">
+    {% if paginator.total_posts > 0 %}
+        {% for post in paginator.posts %}
+        <article class="news-item">
+            <div class="news-item-header">
+                <div class="news-item-dots">
+                    <span class="window-dot dot-green"></span>
+                    <span class="window-dot dot-navy"></span>
+                    <span class="window-dot dot-grey"></span>
+                </div>
+            </div>
+            <div class="news-item-content">
+                <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+                <div class="post-meta">
+                    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %d, %Y" }}</time>
+                    {% include updated-badge.html date=post.updated %}
+                    {% if post.tags and post.tags.size > 0 %}
+                    <span class="tags">
+                        {% for tag in post.tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </span>
+                    {% endif %}
+                </div>
+                {% if post.summary %}
+                <p class="summary">{{ post.summary }}</p>
+                {% else %}
+                <p class="summary">{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
+                {% endif %}
+                {% assign icon = nil %}
+                {% for tag in post.tags %}
+                    {% if site.data.tag_icons.areas[tag] %}{% assign icon = site.data.tag_icons.areas[tag] %}{% break %}{% endif %}
+                {% endfor %}
+                {% unless icon %}
+                    {% for tag in post.tags %}
+                        {% if site.data.tag_icons.fallback[tag] %}{% assign icon = site.data.tag_icons.fallback[tag] %}{% break %}{% endif %}
+                    {% endfor %}
+                {% endunless %}
+                <div class="news-item-footer">
+                    <a href="{{ post.url | relative_url }}" class="read-more">Read more →</a>
+                    {% if icon %}
+                    <svg class="tag-icon" aria-hidden="true" focusable="false"><use href="#tag-icon-{{ icon }}"></use></svg>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <p class="no-posts">No news articles yet. Check back soon!</p>
+    {% endif %}
+</section>
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Article pages">
+    <div class="pagination-prev">
+        {% if paginator.previous_page %}
+        <a href="{{ paginator.previous_page_path | relative_url }}">← Newer</a>
+        {% else %}
+        <span class="pagination-disabled">← Newer</span>
+        {% endif %}
+    </div>
+    <p class="pagination-status">Page {{ paginator.page }} of {{ paginator.total_pages }}</p>
+    <div class="pagination-next">
+        {% if paginator.next_page %}
+        <a href="{{ paginator.next_page_path | relative_url }}">Older →</a>
+        {% else %}
+        <span class="pagination-disabled">Older →</span>
+        {% endif %}
+    </div>
+</nav>
+{% endif %}

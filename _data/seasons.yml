@@ -1,0 +1,13 @@
+# Seasonal decorations. Provide id, start (MM-DD), end (MM-DD), and optional
+# header/news/footer SVG filenames (defaults to {id}-garland.svg). If the
+# window wraps year end, start > end (e.g. christmas 12-01 to 01-06).
+# To provide full dates (not wrapping) for multi-year correctness, use `windows`
+# instead with an array of {start, end} dates in YYYY-MM-DD format.
+
+- id: christmas
+  windows:
+    - start: "2026-12-01"
+      end: "2027-01-06"
+  header: christmas-lights.svg
+  news: christmas-garland.svg
+  footer: christmas-footer.svg

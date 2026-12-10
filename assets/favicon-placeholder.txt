@@ -1,0 +1,8 @@
+Favicon files (favicon.png and favicon.ico) need to be created.
+
+Suggested design: Use ZX Spectrum colors (black #000000, cyan #00FFFF, yellow #FFFF00)
+or the iconic rainbow stripe.
+
+Required files:
+- favicon.png (512x512 or larger)
+- favicon.ico (48x48 or 32x32)

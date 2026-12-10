@@ -1,0 +1,238 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('admin', false) == true;
+    }
+
+    function commentsEnabled() {
+      return get(/databases/$(database)/documents/siteConfig/comments).data.enabled == true;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function softRemoveUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let after = request.resource.data;
+      return changed.hasOnly(['status', 'body'])
+        && after.status == 'removed'
+        && after.body == '';
+    }
+
+    function adminStatusOnlyUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let after = request.resource.data;
+      return isAdmin() && (
+        (changed.hasOnly(['status'])
+          && after.status == 'approved'
+          && resource.data.body is string
+          && resource.data.body.size() > 0)
+        ||
+        (changed.hasOnly(['status'])
+          && after.status in ['rejected', 'held'])
+        ||
+        softRemoveUpdate()
+        ||
+        (changed.hasOnly(['status'])
+          && after.status == 'removed'
+          && resource.data.body == '')
+      );
+    }
+
+    function reservedDisplayName(name) {
+      let squashed = name.lower().replace('[ ._-]', '');
+      return squashed.matches('.*(admin|moderator|rubberkeys).*')
+        || squashed.matches('(the)?(mod|mods|editor|staff)[0-9]*');
+    }
+
+    function validDisplayName(name) {
+      return isString(name, 1, 40)
+        && name.matches('^[A-Za-z0-9]+([ ._-]*[A-Za-z0-9]+)*$')
+        && !reservedDisplayName(name);
+    }
+
+    function validUserCreate() {
+      let data = request.resource.data;
+      return (data.keys().hasOnly(['createdAt'])
+          && data.createdAt == request.time)
+        || (data.keys().hasOnly(['createdAt', 'displayName'])
+          && data.createdAt == request.time
+          && validDisplayName(data.displayName));
+    }
+
+    function accountOldEnough() {
+      return userDoc().data.keys().hasAll(['createdAt'])
+        && request.time > userDoc().data.createdAt + duration.value(10, 'm');
+    }
+
+    function isBanned() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('banned', false) == true;
+    }
+
+    function isString(val, minLen, maxLen) {
+      return val is string
+        && val.size() >= minLen
+        && val.size() <= maxLen;
+    }
+
+    function validCommentCreate() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'postSlug', 'authorUid', 'authorName', 'body', 'createdAt', 'status'
+        ])
+        && isString(d.postSlug, 1, 300)
+        && d.authorUid == request.auth.uid
+        && validDisplayName(d.authorName)
+        && d.authorName == userDoc().data.displayName
+        && isString(d.body, 1, 2000)
+        && d.createdAt == request.time
+        && d.status == 'pending';
+    }
+
+    function quotaTiedToComment(commentId) {
+      let path = /databases/$(database)/documents/commentQuotas/$(request.auth.uid);
+      let after = getAfter(path).data;
+      return after.lastCommentId == commentId
+        && after.hourCount is int
+        && after.dayCount is int
+        && after.hourCount >= 1
+        && after.hourCount <= 5
+        && after.dayCount >= 1
+        && after.dayCount <= 20
+        && (!exists(path) || get(path).data.lastCommentId != commentId);
+    }
+
+    function quotaCreateValid() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'hourWindowStart', 'hourCount', 'dayWindowStart', 'dayCount', 'lastCommentId'
+        ])
+        && d.hourWindowStart == request.time
+        && d.dayWindowStart == request.time
+        && d.hourCount == 1
+        && d.dayCount == 1
+        && d.lastCommentId is string
+        && d.lastCommentId.size() >= 1
+        && d.lastCommentId.size() <= 128;
+    }
+
+    function hourOk() {
+      let before = resource.data;
+      let after = request.resource.data;
+      return (
+          (request.time >= before.hourWindowStart + duration.value(1, 'h')
+            && after.hourWindowStart == request.time
+            && after.hourCount == 1)
+          ||
+          (after.hourWindowStart == before.hourWindowStart
+            && after.hourCount == before.hourCount + 1
+            && after.hourCount <= 5)
+        );
+    }
+
+    function dayOk() {
+      let before = resource.data;
+      let after = request.resource.data;
+      return (
+          (request.time >= before.dayWindowStart + duration.value(24, 'h')
+            && after.dayWindowStart == request.time
+            && after.dayCount == 1)
+          ||
+          (after.dayWindowStart == before.dayWindowStart
+            && after.dayCount == before.dayCount + 1
+            && after.dayCount <= 20)
+        );
+    }
+
+    function quotaUpdateValid() {
+      let after = request.resource.data;
+      return after.keys().hasOnly([
+          'hourWindowStart', 'hourCount', 'dayWindowStart', 'dayCount', 'lastCommentId'
+        ])
+        && after.lastCommentId is string
+        && after.lastCommentId.size() >= 1
+        && after.lastCommentId.size() <= 128
+        && hourOk()
+        && dayOk();
+    }
+
+    match /siteConfig/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validUserCreate();
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+        && validDisplayName(request.resource.data.displayName);
+      allow delete: if isOwner(uid) && resource.data.get('banned', false) != true;
+    }
+
+    match /commentQuotas/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && commentsEnabled()
+        && isVerified()
+        && !isBanned()
+        && quotaCreateValid();
+      allow update: if isOwner(uid)
+        && commentsEnabled()
+        && isVerified()
+        && !isBanned()
+        && quotaUpdateValid();
+      allow delete: if false;
+    }
+
+    match /comments/{commentId} {
+      allow read: if resource.data.status == 'approved'
+        || (resource.data.status == 'removed' && resource.data.body == '')
+        || (isSignedIn() && resource.data.authorUid == request.auth.uid)
+        || isAdmin();
+
+      allow create: if commentsEnabled()
+        && isVerified()
+        && !isBanned()
+        && accountOldEnough()
+        && validCommentCreate()
+        && quotaTiedToComment(commentId);
+
+      allow update: if adminStatusOnlyUpdate()
+        || (isSignedIn()
+          && resource.data.authorUid == request.auth.uid
+          && resource.data.status == 'approved'
+          && softRemoveUpdate());
+
+      allow delete: if isAdmin()
+        || (isSignedIn()
+          && resource.data.authorUid == request.auth.uid
+          && resource.data.status in ['pending', 'held', 'rejected']);
+    }
+
+    match /commentModeration/{id} {
+      allow read, write: if false;
+    }
+
+    match /moderationMeta/{id} {
+      allow read, write: if false;
+    }
+  }
+}

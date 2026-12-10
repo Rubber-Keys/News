@@ -1,0 +1,713 @@
+/* ZX Spectrum-inspired design with rainbow stripe and bright colors */
+/* Color palette:
+   - Black: #000000 (Spectrum background)
+   - White: #FFFFFF
+   - Dark grey: #2A2A2A
+   - Light grey: #D0D0D0
+   - Spectrum Cyan (bright): #00FFFF
+   - Spectrum Yellow (bright): #FFFF00
+   - Rainbow stripe: red, orange, yellow, green, cyan, blue, magenta
+*/
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #FFFFFF;
+    background-color: #1A1A1A;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header - ZX Spectrum rainbow stripe */
+body > header {
+    background-color: #000000;
+    color: #FFFFFF;
+    padding: 0;
+    margin-bottom: 2rem;
+    border-bottom: 8px solid transparent;
+    border-image: linear-gradient(to right, 
+        #FF0000 0%, #FF0000 14.28%,
+        #FF8800 14.28%, #FF8800 28.56%,
+        #FFFF00 28.56%, #FFFF00 42.84%,
+        #00FF00 42.84%, #00FF00 57.12%,
+        #00FFFF 57.12%, #00FFFF 71.4%,
+        #0000FF 71.4%, #0000FF 85.68%,
+        #FF00FF 85.68%, #FF00FF 100%) 1;
+    box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+}
+
+body > header .container {
+    padding: 1.5rem 20px;
+}
+
+.site-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.logo-link {
+    display: block;
+    text-decoration: none;
+}
+
+.site-logo {
+    text-align: center;
+}
+
+.site-title {
+    display: block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 2rem;
+    color: #00FFFF;
+    text-shadow: 2px 2px 0px #FF00FF, 4px 4px 0px rgba(255, 0, 255, 0.3);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.site-subtitle {
+    display: block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    color: #FFFF00;
+    letter-spacing: 0.1em;
+}
+
+nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    background-color: #2A2A2A;
+    border: 2px solid #00FFFF;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: #00FFFF;
+    color: #000000;
+    border-color: #FFFF00;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+/* Main content */
+main.container {
+    background-color: #000000;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    border-radius: 0;
+    border: 2px solid #00FFFF;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    min-height: 400px;
+}
+
+/* News list */
+.news-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+/* News items styled as Spectrum windows */
+.news-item {
+    background-color: #2A2A2A;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 255, 255, 0.2);
+    border: 2px solid #00FFFF;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-item-header {
+    background-color: #000000;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid #00FFFF;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.news-item-dots {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.window-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 0;
+}
+
+.dot-green {
+    background-color: #00FF00;
+}
+
+.dot-navy {
+    background-color: #00FFFF;
+}
+
+.dot-grey {
+    background-color: #FFFF00;
+}
+
+.news-item-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.news-item h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.news-item h2 a {
+    color: #00FFFF;
+    text-decoration: none;
+}
+
+.news-item h2 a:hover {
+    color: #FFFF00;
+    text-shadow: 0 0 8px rgba(255, 255, 0, 0.6);
+}
+
+.post-meta {
+    color: #D0D0D0;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.post-meta > time:not(.updated-badge),
+.post-meta .tags {
+    opacity: 0.8;
+}
+
+.tags {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tag {
+    background-color: #000000;
+    color: #00FFFF;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0;
+    font-size: 0.85rem;
+    border: 1px solid #00FFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.updated-badge {
+    display: inline-block;
+    background-color: #FFFF00;
+    color: #000000;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid #000000;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.post-update-note {
+    margin: 0 0 1.25rem;
+    color: #FFFF00;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.summary {
+    color: #FFFFFF;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.news-item-footer {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.tag-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: #00FFFF;
+    opacity: 0.3;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.news-item:hover .tag-icon {
+    color: #FFFF00;
+    opacity: 0.7;
+}
+
+.read-more {
+    color: #00FFFF;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+.read-more:hover {
+    color: #FFFF00;
+    text-shadow: 0 0 8px rgba(255, 255, 0, 0.6);
+}
+
+.no-posts {
+    color: #D0D0D0;
+    font-style: italic;
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    padding: 1rem 0;
+}
+
+.pagination-prev,
+.pagination-next {
+    flex: 1;
+}
+
+.pagination-next {
+    text-align: right;
+}
+
+.pagination a {
+    color: #00FFFF;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+    text-transform: uppercase;
+}
+
+.pagination a:hover,
+.pagination a:focus {
+    color: #FFFF00;
+    text-shadow: 0 0 8px rgba(255, 255, 0, 0.6);
+}
+
+.pagination-status {
+    flex: 0 0 auto;
+    margin: 0;
+    color: #D0D0D0;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.pagination-disabled {
+    color: #666666;
+    font-weight: 600;
+}
+
+/* Individual post */
+.post {
+    max-width: 100%;
+}
+
+.post-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #00FFFF;
+}
+
+.post-header h1 {
+    font-size: 2.25rem;
+    margin-bottom: 0.5rem;
+    color: #00FFFF;
+    font-weight: 700;
+}
+
+.post-summary {
+    background-color: #2A2A2A;
+    padding: 1.25rem;
+    border-left: 4px solid #FFFF00;
+    margin-bottom: 2rem;
+    font-style: italic;
+    border-radius: 0;
+    border: 2px solid #FFFF00;
+}
+
+.post-content {
+    line-height: 1.8;
+    color: #FFFFFF;
+}
+
+.post-content h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #00FFFF;
+    font-weight: 700;
+}
+
+.post-content h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #FFFF00;
+    font-weight: 600;
+}
+
+.post-content p {
+    margin-bottom: 1rem;
+}
+
+.post-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5em auto;
+    border: 2px solid #00FFFF;
+    border-radius: 0;
+}
+
+.post-content a:has(> img) {
+    display: block;
+}
+
+.post-content ul, .post-content ol {
+    margin-bottom: 1rem;
+    margin-left: 2rem;
+}
+
+.post-content li {
+    margin-bottom: 0.5rem;
+}
+
+.post-content a {
+    color: #00FFFF;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.post-content a:hover {
+    color: #FFFF00;
+    text-shadow: 0 0 8px rgba(255, 255, 0, 0.6);
+}
+
+.post-content code {
+    background-color: #2A2A2A;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0;
+    font-family: "Courier New", monospace;
+    font-size: 0.9em;
+    color: #00FF00;
+    border: 1px solid #00FFFF;
+}
+
+.post-content pre {
+    background-color: #2A2A2A;
+    padding: 1rem;
+    border-radius: 0;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    border: 2px solid #00FFFF;
+}
+
+.post-content pre code {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.post-content hr {
+    border: none;
+    border-top: 2px solid #00FFFF;
+    margin: 2rem 0;
+}
+
+.post-content blockquote {
+    border-left: 4px solid #FFFF00;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    color: #D0D0D0;
+    font-style: italic;
+}
+
+.post-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid #00FFFF;
+    color: #D0D0D0;
+}
+
+.post-footer a {
+    color: #00FFFF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.post-footer a:hover {
+    text-decoration: underline;
+    color: #FFFF00;
+}
+
+.post-navigation {
+    margin-top: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: #00FFFF;
+    color: #000000;
+    text-decoration: none;
+    border-radius: 0;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    border: 2px solid #00FFFF;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.btn:hover {
+    background-color: #FFFF00;
+    border-color: #FFFF00;
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #00FFFF;
+    border: 2px solid #00FFFF;
+}
+
+.btn-secondary:hover {
+    background-color: #00FFFF;
+    color: #000000;
+}
+
+/* Comments (placeholder structure for future Firebase integration) */
+.comments {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #00FFFF;
+}
+
+.comments-title {
+    color: #00FFFF;
+    font-size: 1.5rem;
+    margin: 0 0 1rem;
+}
+
+/* Footer - Spectrum rainbow stripe */
+body > footer {
+    background-color: #000000;
+    color: #FFFFFF;
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 8px solid transparent;
+    border-image: linear-gradient(to right, 
+        #FF0000 0%, #FF0000 14.28%,
+        #FF8800 14.28%, #FF8800 28.56%,
+        #FFFF00 28.56%, #FFFF00 42.84%,
+        #00FF00 42.84%, #00FF00 57.12%,
+        #00FFFF 57.12%, #00FFFF 71.4%,
+        #0000FF 71.4%, #0000FF 85.68%,
+        #FF00FF 85.68%, #FF00FF 100%) 1;
+}
+
+body > footer a {
+    color: #00FFFF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+body > footer a:hover {
+    text-decoration: underline;
+    color: #FFFF00;
+}
+
+/* About page styling */
+.about-content {
+    background-color: #2A2A2A;
+    padding: 2rem;
+    border-radius: 0;
+    border: 2px solid #00FFFF;
+}
+
+.about-content h1,
+.about-content h2,
+.about-content h3 {
+    color: #00FFFF;
+}
+
+.about-content h1 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    border-bottom: 3px solid #FFFF00;
+    padding-bottom: 0.75rem;
+}
+
+.about-content h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #FFFF00;
+}
+
+.about-content p,
+.about-content ul,
+.about-content ol {
+    margin-bottom: 1rem;
+}
+
+.about-content ul,
+.about-content ol {
+    margin-left: 1.5rem;
+    padding-left: 0.5rem;
+}
+
+.about-content a {
+    color: #00FFFF;
+    font-weight: 500;
+}
+
+.about-content code {
+    background-color: #000000;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0;
+    border: 1px solid #00FFFF;
+    font-family: "Courier New", monospace;
+    font-size: 0.95em;
+    overflow-wrap: anywhere;
+    color: #00FF00;
+}
+
+.about-content a.btn {
+    color: #000000;
+    text-decoration: none;
+}
+
+.about-content a:hover {
+    text-decoration: underline;
+    color: #FFFF00;
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+    .home main.container {
+        max-width: 1200px;
+    }
+
+    .news-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .news-item h2 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-title {
+        font-size: 1.5rem;
+    }
+    
+    .site-subtitle {
+        font-size: 0.65rem;
+    }
+
+    nav a {
+        flex: 1;
+        text-align: center;
+        min-width: 100px;
+    }
+    
+    main.container {
+        padding: 1.5rem;
+    }
+    
+    .post-header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .news-item h2 {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-title {
+        font-size: 1.2rem;
+    }
+    
+    .site-subtitle {
+        font-size: 0.6rem;
+    }
+    
+    .news-item-content {
+        padding: 1rem;
+    }
+    
+    .post-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    nav a {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8rem;
+    }
+}
