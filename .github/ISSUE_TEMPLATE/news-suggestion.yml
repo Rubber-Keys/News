@@ -1,0 +1,67 @@
+name: Suggest a news item
+description: Tell us about ZX Spectrum news we should cover — a release, hardware, event or community announcement.
+title: "[News]: "
+labels: ["news-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the ZX Spectrum community informed. You don't need to write the article —
+        just point us at the news and we'll take it from there. Suggestions must be ZX Spectrum related
+        and come from a public, verifiable source.
+  - type: textarea
+    id: what
+    attributes:
+      label: What's the news?
+      description: A sentence or two describing what happened.
+      placeholder: e.g. A new game called SpaceRaider has been released for the Spectrum Next...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: Where was this announced? A forum post, social media, product page or press release.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Announcement date
+      description: When was it announced, if you know?
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Games
+        - Software
+        - Hardware
+        - Emulators
+        - Community
+        - Events
+        - Magazines
+        - Development
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Extra links, screenshots, or context that would help.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is related to the ZX Spectrum.
+          required: true
+        - label: I've checked the site and open issues and this hasn't already been covered or suggested.
+          required: false

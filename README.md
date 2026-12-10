@@ -50,59 +50,33 @@ Visit `http://localhost:4000/News/` in your browser to preview.
 
 ### Firebase Setup (Required for Comments)
 
-The comment system uses Firebase Authentication and Firestore. You must set up a Firebase project and configure it before comments will work.
+The comment system uses Firebase Authentication and Firestore. The Firebase project **rubber-keys** has been created and web credentials are configured in `_config.yml`.
 
-#### 1. Create a Firebase Project
+**What's already configured:** ✅
+- Firebase project created (`rubber-keys`)
+- Web app credentials added to `_config.yml`
+- Firestore rules and indexes files ready to deploy
 
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Click **Add project** or **Create a project**
-3. Enter project name (e.g., `rubber-keys` or `rubber-keys-news`)
-4. Follow the setup wizard (Google Analytics is optional)
+**What still needs to be done:**
 
-#### 2. Enable Authentication
+#### 1. Enable Authentication Providers
 
-1. In your Firebase project, go to **Authentication** in the sidebar
-2. Click **Get started**
-3. Under **Sign-in method** tab, enable:
+1. Go to [Firebase Console](https://console.firebase.google.com/) → **rubber-keys** project
+2. Navigate to **Authentication** in the sidebar
+3. Click **Get started** (if first time)
+4. Under **Sign-in method** tab, enable:
    - **Email/Password** (enable it)
    - **Google** (enable it and configure)
 
-#### 3. Create Firestore Database
+#### 2. Create Firestore Database
 
 1. Go to **Firestore Database** in the sidebar
 2. Click **Create database**
-3. Choose **Start in production mode** (we'll add rules next)
-4. Select a location (choose one close to your expected users)
+3. Choose **Start in production mode** (we'll deploy rules next)
+4. Select a location (choose one close to your expected users, e.g., `us-central`)
 5. Click **Enable**
 
-#### 4. Get Your Firebase Configuration
-
-1. Go to **Project settings** (gear icon) → **General**
-2. Scroll down to **Your apps** section
-3. Click the **</>** (web) icon to add a web app
-4. Register app with nickname (e.g., "Rubber Keys News")
-5. Copy the Firebase configuration values:
-   - `apiKey`
-   - `authDomain`
-   - `projectId`
-   - `appId`
-
-#### 5. Update _config.yml
-
-Edit `_config.yml` and replace the placeholder Firebase values:
-
-```yaml
-firebase:
-  apiKey: "YOUR_ACTUAL_API_KEY_HERE"
-  authDomain: "your-project-id.firebaseapp.com"
-  projectId: "your-project-id"
-  appId: "YOUR_ACTUAL_APP_ID_HERE"
-  appCheckSiteKey: ""  # Optional: set up App Check for production
-```
-
-**Note:** These Firebase web config values are safe to commit to a public repository. They are public identifiers, not secrets. Security is enforced by Firestore security rules.
-
-#### 6. Deploy Firestore Rules and Indexes
+#### 3. Deploy Firestore Rules and Indexes
 
 The repository includes `firestore.rules` and `firestore.indexes.json` files for the comment system.
 
@@ -113,11 +87,7 @@ npm install -g firebase-tools
 # Login to Firebase
 firebase login
 
-# Set your Firebase project
-# Edit .firebaserc and replace "rubber-keys-placeholder" with your project ID
-# Then:
-firebase use your-project-id
-
+# The project is already configured in .firebaserc
 # Deploy rules and indexes
 firebase deploy --only firestore
 ```
@@ -131,7 +101,7 @@ firebase deploy --only firestore
 4. Go to **Firestore Database** → **Indexes** tab
 5. Add composite indexes as specified in `firestore.indexes.json`
 
-#### 7. Optional: Set Up App Check (Recommended for Production)
+#### 4. Optional: Set Up App Check (Recommended for Production)
 
 App Check helps protect your Firebase resources from abuse. 
 
@@ -143,7 +113,7 @@ App Check helps protect your Firebase resources from abuse.
 
 For more details, see `docs/comments.md`.
 
-#### 8. GitHub Actions (Optional)
+#### 5. GitHub Actions Secret for Automated Deployments (Optional)
 
 If you want to deploy Firestore rules automatically via GitHub Actions, you'll need to set up a service account:
 

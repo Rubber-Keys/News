@@ -1,5 +1,8 @@
 {
   "name": "moderate-comments",
-  "type": "module",
-  "private": true
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "firebase-admin": "^13.2.0"
+  }
 }
