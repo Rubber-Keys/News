@@ -1,3 +1,152 @@
-/* Seasonal decorations CSS */
-/* This file is included when season decorations are active */
-/* Placeholder for future seasonal themes */
+/* Seasonal decorations CSS - Seamless tiling across full width */
+
+/* Season decoration containers */
+.season-decor {
+    width: 100%;
+    height: 72px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Hide the img tag, use background instead for tiling */
+.season-decor img {
+    display: none;
+}
+
+/* Header decorations (lights) - tile horizontally across full width */
+.season-decor--header {
+    background-image: var(--season-decor-image);
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: auto 72px;
+}
+
+/* Specific tile sizes for different seasons' header lights */
+.season-christmas .season-decor--header,
+.season-guyfawkes .season-decor--header,
+.season-new-year .season-decor--header,
+.season-remembrance .season-decor--header,
+.season-valentines .season-decor--header {
+    background-size: 420px 72px; /* 6-element repeating pattern */
+}
+
+.season-easter .season-decor--header {
+    background-size: 280px 72px; /* 4-element repeating pattern */
+}
+
+.season-halloween .season-decor--header {
+    background-size: 140px 72px; /* 2-element repeating pattern */
+}
+
+/* News/content decorations (garland) - tile horizontally */
+.season-decor--news {
+    background-image: var(--season-decor-image);
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: 150px 72px; /* Seamless 150px tile */
+}
+
+/* Footer decorations - tile horizontally */
+.season-decor--footer {
+    background-image: var(--season-decor-image);
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: 150px 72px; /* Seamless 150px tile */
+}
+
+/* St. days use full 300px tiles (flags need full width) */
+.season-st-andrew .season-decor--footer,
+.season-st-andrew .season-decor--news,
+.season-st-david .season-decor--footer,
+.season-st-david .season-decor--news,
+.season-st-george .season-decor--footer,
+.season-st-george .season-decor--news,
+.season-st-patrick .season-decor--footer,
+.season-st-patrick .season-decor--news {
+    background-size: 300px 72px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .season-decor {
+        height: 60px;
+    }
+    
+    .season-decor--header {
+        background-size: auto 60px;
+    }
+    
+    .season-christmas .season-decor--header,
+    .season-guyfawkes .season-decor--header,
+    .season-new-year .season-decor--header,
+    .season-remembrance .season-decor--header,
+    .season-valentines .season-decor--header {
+        background-size: 350px 60px;
+    }
+    
+    .season-easter .season-decor--header {
+        background-size: 233px 60px;
+    }
+    
+    .season-halloween .season-decor--header {
+        background-size: 117px 60px;
+    }
+    
+    .season-decor--news,
+    .season-decor--footer {
+        background-size: 125px 60px;
+    }
+    
+    .season-st-andrew .season-decor--footer,
+    .season-st-andrew .season-decor--news,
+    .season-st-david .season-decor--footer,
+    .season-st-david .season-decor--news,
+    .season-st-george .season-decor--footer,
+    .season-st-george .season-decor--news,
+    .season-st-patrick .season-decor--footer,
+    .season-st-patrick .season-decor--news {
+        background-size: 250px 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .season-decor {
+        height: 48px;
+    }
+    
+    .season-decor--header {
+        background-size: auto 48px;
+    }
+    
+    .season-christmas .season-decor--header,
+    .season-guyfawkes .season-decor--header,
+    .season-new-year .season-decor--header,
+    .season-remembrance .season-decor--header,
+    .season-valentines .season-decor--header {
+        background-size: 280px 48px;
+    }
+    
+    .season-easter .season-decor--header {
+        background-size: 187px 48px;
+    }
+    
+    .season-halloween .season-decor--header {
+        background-size: 93px 48px;
+    }
+    
+    .season-decor--news,
+    .season-decor--footer {
+        background-size: 100px 48px;
+    }
+    
+    .season-st-andrew .season-decor--footer,
+    .season-st-andrew .season-decor--news,
+    .season-st-david .season-decor--footer,
+    .season-st-david .season-decor--news,
+    .season-st-george .season-decor--footer,
+    .season-st-george .season-decor--news,
+    .season-st-patrick .season-decor--footer,
+    .season-st-patrick .season-decor--news {
+        background-size: 200px 48px;
+    }
+}
