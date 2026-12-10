@@ -1,21 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 72" fill="none" aria-hidden="true" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72" fill="none" aria-hidden="true" shape-rendering="crispEdges">
 <rect x="0" y="48" width="8" height="24" fill="#FF0000"/>
-<rect x="8" y="48" width="8" height="24" fill="#FF00FF"/>
-<rect x="16" y="48" width="8" height="24" fill="#0000FF"/>
+<rect x="8" y="48" width="8" height="24" fill="#FFFF00"/>
+<rect x="16" y="48" width="8" height="24" fill="#00FF00"/>
 <rect x="24" y="48" width="8" height="24" fill="#00FFFF"/>
-<rect x="32" y="48" width="8" height="24" fill="#00FF00"/>
+<rect x="32" y="48" width="8" height="24" fill="#FF0000"/>
 <rect x="40" y="48" width="8" height="24" fill="#FFFF00"/>
-<rect x="48" y="48" width="8" height="24" fill="#FF0000"/>
-<rect x="56" y="48" width="8" height="24" fill="#FF00FF"/>
-<rect x="64" y="48" width="8" height="24" fill="#0000FF"/>
-<rect x="72" y="48" width="8" height="24" fill="#00FFFF"/>
+<rect x="48" y="48" width="8" height="24" fill="#00FF00"/>
+<rect x="56" y="48" width="8" height="24" fill="#00FFFF"/>
+<rect x="64" y="48" width="8" height="24" fill="#FF0000"/>
+<rect x="72" y="48" width="8" height="24" fill="#FFFF00"/>
 <rect x="80" y="48" width="8" height="24" fill="#00FF00"/>
-<rect x="88" y="48" width="8" height="24" fill="#FFFF00"/>
+<rect x="88" y="48" width="8" height="24" fill="#00FFFF"/>
 <rect x="96" y="48" width="8" height="24" fill="#FF0000"/>
-<rect x="104" y="48" width="8" height="24" fill="#FF00FF"/>
-<rect x="112" y="48" width="8" height="24" fill="#0000FF"/>
+<rect x="104" y="48" width="8" height="24" fill="#FFFF00"/>
+<rect x="112" y="48" width="8" height="24" fill="#00FF00"/>
 <rect x="120" y="48" width="8" height="24" fill="#00FFFF"/>
-<rect x="128" y="48" width="8" height="24" fill="#00FF00"/>
+<rect x="128" y="48" width="8" height="24" fill="#FF0000"/>
 <rect x="136" y="48" width="8" height="24" fill="#FFFF00"/>
-<rect x="144" y="48" width="8" height="24" fill="#FF0000"/>
+<rect x="144" y="48" width="8" height="24" fill="#00FF00"/>
+<rect x="152" y="48" width="8" height="24" fill="#00FFFF"/>
 </svg>

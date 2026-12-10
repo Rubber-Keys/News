@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate seamlessly tiling ZX Spectrum seasonal decorations."""
+"""Generate seamlessly tiling ZX Spectrum seasonal decorations with strict palette."""
 
+# Strict ZX Spectrum 15-color palette - ONLY these colors allowed
 SPECTRUM = {
     'black': '#000000',
     'blue': '#0000D7', 'blue_bright': '#0000FF',
@@ -12,8 +13,12 @@ SPECTRUM = {
     'white': '#D7D7D7', 'white_bright': '#FFFFFF',
 }
 
-RAINBOW = [SPECTRUM['red_bright'], SPECTRUM['magenta_bright'], SPECTRUM['blue_bright'],
-           SPECTRUM['cyan_bright'], SPECTRUM['green_bright'], SPECTRUM['yellow_bright']]
+# Classic Spectrum rainbow: red, yellow, green, cyan (NO blue, magenta, or orange)
+RAINBOW = [SPECTRUM['red_bright'], SPECTRUM['yellow_bright'], SPECTRUM['green_bright'], SPECTRUM['cyan_bright']]
+
+# Spectrum order for multi-color sequences: blue, red, magenta, green, cyan, yellow, white
+SPECTRUM_ORDER = [SPECTRUM['blue_bright'], SPECTRUM['red_bright'], SPECTRUM['magenta_bright'], 
+                  SPECTRUM['green_bright'], SPECTRUM['cyan_bright'], SPECTRUM['yellow_bright'], SPECTRUM['white_bright']]
 
 def svg(viewBox, shapes):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewBox}" fill="none" aria-hidden="true" shape-rendering="crispEdges">\n' + '\n'.join(shapes) + '\n</svg>'
@@ -23,13 +28,13 @@ def path(d, **a): return f'<path d="{d}" ' + ' '.join(f'{k}="{v}"' for k,v in a.
 
 # CHRISTMAS - Seamless 150px tile width for garland/footer
 def christmas_lights():
-    # 420px seamless tile (6 bulbs × 70px spacing = one complete color cycle)
-    s = [path('M0 16 L420 16', stroke=SPECTRUM['black'], **{'stroke-width': '2'})]
-    colors = [SPECTRUM[c] for c in ['red_bright','yellow_bright','green_bright','cyan_bright','blue_bright','magenta_bright']]
-    for i in range(6):
+    # 490px seamless tile (7 bulbs × 70px spacing = full Spectrum order cycle)
+    s = [path('M0 16 L490 16', stroke=SPECTRUM['black'], **{'stroke-width': '2'})]
+    colors = SPECTRUM_ORDER  # blue, red, magenta, green, cyan, yellow, white
+    for i in range(7):
         x, color = 50 + i * 70, colors[i]
         s += [rect(x-4, 16, 8, 8, SPECTRUM['white']), rect(x-8, 24, 16, 24, color), rect(x-4, 28, 4, 4, SPECTRUM['white_bright'])]
-    return svg('0 0 420 72', s)
+    return svg('0 0 490 72', s)
 
 def christmas_garland():
     # Seamless 150px tile (2 holly clusters per tile)
@@ -100,11 +105,11 @@ def easter_egg_cap(v):
 
 # HALLOWEEN - 150px tiles
 def halloween_lights():
-    # 140px seamless tile (2 pumpkins × 70px)
+    # 140px seamless tile (2 pumpkins × 70px) - orange replaced with white
     s = [path('M0 16 L140 16', stroke=SPECTRUM['black'], **{'stroke-width': '2'})]
     for i in range(2):
         x = 50 + i * 70
-        color = SPECTRUM['yellow_bright'] if i % 2 else SPECTRUM['red']
+        color = SPECTRUM['white_bright']  # Orange → White per requirements
         s += [rect(x-4, 16, 8, 8, SPECTRUM['black']), rect(x-8, 24, 16, 24, color),
               rect(x-4, 32, 2, 4, SPECTRUM['black']), rect(x+2, 32, 2, 4, SPECTRUM['black']),
               rect(x-2, 40, 4, 2, SPECTRUM['black'])]
@@ -113,7 +118,7 @@ def halloween_lights():
 def halloween_garland():
     s = [path('M0 24 Q37.5 28 75 24 Q112.5 20 150 24', stroke=SPECTRUM['black'], fill='none', **{'stroke-width': '3'})]
     for i, x in enumerate([30, 90, 150]):
-        color = SPECTRUM['red' if i % 2 else 'yellow_bright']
+        color = SPECTRUM['white_bright']  # Orange → White
         s += [rect(x % 150-12, 28, 24, 20, color), rect(x % 150-4, 20, 8, 8, SPECTRUM['green']),
               rect(x % 150-6, 34, 2, 4, SPECTRUM['black']), rect(x % 150+4, 34, 2, 4, SPECTRUM['black']),
               rect(x % 150-2, 40, 4, 2, SPECTRUM['black'])]
@@ -127,7 +132,7 @@ def halloween_footer():
     return svg('0 0 150 72', s)
 
 def halloween_cap(v):
-    color = SPECTRUM['red'] if v % 2 else SPECTRUM['yellow_bright']
+    color = SPECTRUM['white_bright']  # Orange → White
     s = [rect(8, 8, 32, 16, color), rect(16, 4, 8, 4, SPECTRUM['green']), rect(24, 4, 8, 4, SPECTRUM['green'])]
     return svg('0 0 48 24', s)
 
@@ -137,29 +142,29 @@ def new_year_fireworks():
     s = []
     for i in range(6):
         x, y = 40 + i * 70, 24 + (i % 3) * 12
-        color = RAINBOW[i % 6]
+        color = RAINBOW[i % 4]
         s += [rect(x-4, y-4, 8, 8, color), rect(x-12, y, 4, 4, color), rect(x+8, y, 4, 4, color),
               rect(x, y-12, 4, 4, color), rect(x, y+8, 4, 4, color)]
     return svg('0 0 420 72', s)
 
 def new_year_garland():
-    # Rainbow stripe - 150px tile (25px per color)
+    # Rainbow stripe - 160px tile (40px per color, 4-color Spectrum rainbow)
     s = []
-    for i in range(6):
-        s.append(rect(i * 25, 24, 25, 24, RAINBOW[i % 6]))
-    return svg('0 0 150 72', s)
+    for i in range(4):
+        s.append(rect(i * 40, 24, 40, 24, RAINBOW[i]))
+    return svg('0 0 160 72', s)
 
 def new_year_footer():
-    # Rainbow pattern
+    # Rainbow pattern - 4-color Spectrum rainbow
     s = []
-    for i in range(19):
-        s.append(rect(i * 8, 48, 8, 24, RAINBOW[i % 6]))
-    return svg('0 0 150 72', s)
+    for i in range(20):
+        s.append(rect(i * 8, 48, 8, 24, RAINBOW[i % 4]))
+    return svg('0 0 160 72', s)
 
 def new_year_card_cap(v):
     s = []
     for i in range(6):
-        s.append(rect(i * 8, 8, 8, 16, RAINBOW[i % 6]))
+        s.append(rect(i * 8, 8, 8, 16, RAINBOW[i % 4]))
     return svg('0 0 48 24', s)
 
 # GUY FAWKES - 150px tiles
@@ -167,7 +172,7 @@ def guyfawkes_lights():
     # 420px seamless tile (6 bursts × 70px)
     s = [path('M0 16 L420 16', stroke=SPECTRUM['black'], **{'stroke-width': '2'})]
     for i in range(6):
-        x, color = 50 + i * 70, RAINBOW[i % 6]
+        x, color = 50 + i * 70, RAINBOW[i % 4]
         s += [rect(x-4, 20, 8, 8, color), rect(x-12, 24, 4, 4, color), rect(x+8, 24, 4, 4, color),
               rect(x-8, 32, 4, 4, color), rect(x+4, 32, 4, 4, color)]
     return svg('0 0 420 72', s)
@@ -176,7 +181,7 @@ def guyfawkes_garland():
     s = [path('M0 24 L150 24', stroke=SPECTRUM['black'], **{'stroke-width': '2'})]
     for i in range(3):
         x = 25 + i * 50
-        color = RAINBOW[i % 6]
+        color = RAINBOW[i % 4]
         s += [rect(x-4, 28, 8, 8, color), rect(x-8, 32, 4, 4, color), rect(x+4, 32, 4, 4, color),
               rect(x, 36, 2, 2, SPECTRUM['yellow_bright'])]
     return svg('0 0 150 72', s)
@@ -184,7 +189,7 @@ def guyfawkes_garland():
 def guyfawkes_footer():
     s = [rect(0, 64, 150, 8, SPECTRUM['black'])]
     for i in range(5):
-        x, color = 15 + i * 30, RAINBOW[i % 6]
+        x, color = 15 + i * 30, RAINBOW[i % 4]
         s += [rect(x % 150, 32, 4, 24, color), rect(x % 150-4, 28, 4, 4, SPECTRUM['yellow_bright']), 
               rect(x % 150+4, 24, 4, 4, SPECTRUM['yellow_bright'])]
     return svg('0 0 150 72', s)

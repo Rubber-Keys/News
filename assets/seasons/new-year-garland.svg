@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 72" fill="none" aria-hidden="true" shape-rendering="crispEdges">
-<rect x="0" y="24" width="25" height="24" fill="#FF0000"/>
-<rect x="25" y="24" width="25" height="24" fill="#FF00FF"/>
-<rect x="50" y="24" width="25" height="24" fill="#0000FF"/>
-<rect x="75" y="24" width="25" height="24" fill="#00FFFF"/>
-<rect x="100" y="24" width="25" height="24" fill="#00FF00"/>
-<rect x="125" y="24" width="25" height="24" fill="#FFFF00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 72" fill="none" aria-hidden="true" shape-rendering="crispEdges">
+<rect x="0" y="24" width="40" height="24" fill="#FF0000"/>
+<rect x="40" y="24" width="40" height="24" fill="#FFFF00"/>
+<rect x="80" y="24" width="40" height="24" fill="#00FF00"/>
+<rect x="120" y="24" width="40" height="24" fill="#00FFFF"/>
 </svg>

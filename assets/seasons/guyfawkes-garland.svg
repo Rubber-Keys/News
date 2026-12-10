@@ -4,12 +4,12 @@
 <rect x="17" y="32" width="4" height="4" fill="#FF0000"/>
 <rect x="29" y="32" width="4" height="4" fill="#FF0000"/>
 <rect x="25" y="36" width="2" height="2" fill="#FFFF00"/>
-<rect x="71" y="28" width="8" height="8" fill="#FF00FF"/>
-<rect x="67" y="32" width="4" height="4" fill="#FF00FF"/>
-<rect x="79" y="32" width="4" height="4" fill="#FF00FF"/>
+<rect x="71" y="28" width="8" height="8" fill="#FFFF00"/>
+<rect x="67" y="32" width="4" height="4" fill="#FFFF00"/>
+<rect x="79" y="32" width="4" height="4" fill="#FFFF00"/>
 <rect x="75" y="36" width="2" height="2" fill="#FFFF00"/>
-<rect x="121" y="28" width="8" height="8" fill="#0000FF"/>
-<rect x="117" y="32" width="4" height="4" fill="#0000FF"/>
-<rect x="129" y="32" width="4" height="4" fill="#0000FF"/>
+<rect x="121" y="28" width="8" height="8" fill="#00FF00"/>
+<rect x="117" y="32" width="4" height="4" fill="#00FF00"/>
+<rect x="129" y="32" width="4" height="4" fill="#00FF00"/>
 <rect x="125" y="36" width="2" height="2" fill="#FFFF00"/>
 </svg>
