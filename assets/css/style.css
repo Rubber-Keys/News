@@ -189,8 +189,8 @@ main.container {
     max-height: 200px;
     overflow: hidden;
     margin-bottom: 1rem;
-    border: 2px solid var(--border);
-    box-shadow: 2px 2px 0 var(--shadow);
+    border: 2px solid #00FFFF;
+    box-shadow: 2px 2px 0 #000000;
 }
 
 .news-item-thumbnail a {
@@ -417,8 +417,8 @@ main.container {
 .post-image img {
     max-width: 100%;
     height: auto;
-    border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 var(--shadow);
+    border: 2px solid #00FFFF;
+    box-shadow: 4px 4px 0 #000000;
     image-rendering: auto;
 }
 
@@ -426,7 +426,7 @@ main.container {
     margin-top: 0.75rem;
     font-size: 0.85rem;
     font-style: italic;
-    color: var(--text-secondary);
+    color: #FFFFFF;
 }
 
 .post-content h2 {
