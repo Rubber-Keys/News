@@ -6,6 +6,9 @@ summary: "Build paths with ramps, magnets, and conveyor belts across 30 levels t
 tags: [games]
 source_url: "https://itch.io/t/7666303/operation-iron-fist"
 source_name: "itch.io"
+image: "/assets/images/posts/operation-iron-fist.jpg"
+image_alt: "Operation Iron Fist puzzle editor showing ramps, pieces, and the Iron Fist blueprint"
+image_credit: "Image: Lesbeziers (via itch.io)"
 ---
 
 Developer Lesbeziers has released *Operation Iron Fist*, a physics puzzle game for the ZX Spectrum 128K that challenges players to construct paths rather than control the ball directly.
